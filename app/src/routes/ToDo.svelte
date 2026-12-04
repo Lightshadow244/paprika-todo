@@ -20,6 +20,8 @@
 
 	let isCopied = $state(false)
 
+	let focus = $state(-1)
+
 	function updateTitle(event){
      	let title = event.target.value
         props.changeToDoTitle(todo.id, title)
@@ -40,6 +42,17 @@
 			},
 		);
 		window.setTimeout(() => {isCopied = false}, 1000);
+	}
+
+	function addElementWhenEnter(event, type){
+        if (event.keyCode == 13) {
+			addElementAndFocus(type)
+        }
+	}
+
+	function addElementAndFocus(type){
+		props.addTodoElement(todo.id, type)
+		focus = todo.elements.length - 1
 	}
 
 	
@@ -89,6 +102,8 @@
 									idTodo={todo.id}
 									idElement={element.id}
 									changeElementContent={props.changeElementContent}
+									addElementWhenEnter={addElementWhenEnter}
+									focus={focus==index?true:false}
 								/>
 					<div class="absolute right-0 top-0.5 element-controls grid grid-cols-3 h-7 gap-0.5">
 						<button class="btn btn-sky h-full" onclick={() => {props.changeElementPosition(todo.id, element.id, 1)}}><IconArrowUp /></button>
@@ -104,6 +119,8 @@
 									idElement={element.id}
 									check={element.check}
 									changeElementContent={props.changeElementContent}
+									addElementWhenEnter={addElementWhenEnter}
+									focus={focus==index?true:false}
 								/>
 					<div class="absolute right-0 top-0.5 element-controls grid grid-cols-3 h-7 gap-0.5">
 						<button class="btn btn-sky h-full" onclick={() => {props.changeElementPosition(todo.id, element.id, 1)}}><IconArrowUp /></button>
@@ -115,9 +132,9 @@
 		{/each}
 		
 		<div class="flex">
-			<button class="btn-left btn-night mb-2 flex-1" onclick={() => {isAddNewItem = false;props.addTodoElement(todo.id, "point")}}><IconList /></button>
-			<button class="btn-center btn-night  mb-2 flex-1" onclick={() => {isAddNewItem = false;props.addTodoElement(todo.id, "area")}}><IconText /></button>
-			<button class="btn-right btn-night  mb-2 flex-1" onclick={() => {isAddNewItem = false;props.addTodoElement(todo.id, "check")}}><IconCheck /></button>
+			<button class="btn-left btn-night mb-2 flex-1" onclick={() => {isAddNewItem = false;addElementAndFocus("point")}}><IconList /></button>
+			<button class="btn-center btn-night  mb-2 flex-1" onclick={() => {isAddNewItem = false;addElementAndFocus("area")}}><IconText /></button>
+			<button class="btn-right btn-night  mb-2 flex-1" onclick={() => {isAddNewItem = false;addElementAndFocus("check")}}><IconCheck /></button>
 		</div>
 		
 		
